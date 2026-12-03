@@ -9,7 +9,7 @@
     {
       "name": "app-skill-creator",
       "source": "./plugins/app-skill-creator",
-      "description": "Adds an app feature to an existing skill or plugin, so anyone who installs it can build and install their own app. In development: no skills ship yet.",
+      "description": "Adds an app feature to an existing skill or plugin, so anyone who installs it can build and install their own app.",
       "category": "productivity",
       "tags": [
         "artifacts",

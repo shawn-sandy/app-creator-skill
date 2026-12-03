@@ -1,0 +1,10 @@
+{
+  "sample": true,
+  "items": [
+    { "id": "sample-1", "title": "Example workflow step", "summary": "A made-up step, shown only so the developer can see the app.", "fields": { "source": "Example file" }, "tags": ["Workflow step"], "url": "", "sample": true },
+    { "id": "sample-2", "title": "Another example step", "summary": "A second made-up step.", "fields": { "source": "Example file" }, "tags": ["Workflow step"], "url": "", "sample": true },
+    { "id": "sample-3", "title": "Example layout part", "summary": "A made-up part of the page.", "fields": { "source": "Example file" }, "tags": ["Layout part"], "url": "", "sample": true },
+    { "id": "sample-4", "title": "Another example layout part", "summary": "A second made-up part of the page.", "fields": { "source": "Example file" }, "tags": ["Layout part"], "url": "", "sample": true },
+    { "id": "sample-5", "title": "Example way to start", "summary": "A made-up way to begin.", "fields": { "source": "Example file" }, "tags": ["Way to start"], "url": "", "sample": true }
+  ]
+}

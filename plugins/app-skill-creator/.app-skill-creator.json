@@ -1,0 +1,21 @@
+{
+  "kit_version": "0.1.0",
+  "target_type": "plugin",
+  "app_dir": "skills/create-app",
+  "added": [
+    "skills/create-app/SKILL.md",
+    "skills/create-app/assets/app/app-template.html",
+    "skills/create-app/assets/app/app.config.json",
+    "skills/create-app/assets/app/app.js",
+    "skills/create-app/assets/app/sample-data.json",
+    "skills/create-app/references/app-data-shape.md",
+    "skills/create-app/scripts/build_app.py"
+  ],
+  "dirs": [
+    "skills/create-app",
+    "skills/create-app/assets",
+    "skills/create-app/assets/app",
+    "skills/create-app/references",
+    "skills/create-app/scripts"
+  ]
+}

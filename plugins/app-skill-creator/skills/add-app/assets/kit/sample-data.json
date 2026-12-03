@@ -1,0 +1,10 @@
+{
+  "sample": true,
+  "items": [
+    { "id": "sample-1", "title": "First example item", "summary": "A one-line summary of the item.", "fields": { "added": "2026-01-05" }, "tags": ["Example group A"], "url": "", "sample": true },
+    { "id": "sample-2", "title": "Second example item", "summary": "Another short summary.", "fields": { "added": "2026-01-12" }, "tags": ["Example group A"], "url": "", "sample": true },
+    { "id": "sample-3", "title": "Third example item", "summary": "This one sits in a second group.", "fields": { "added": "2026-02-02" }, "tags": ["Example group B"], "url": "", "sample": true },
+    { "id": "sample-4", "title": "Fourth example item", "summary": "An item can carry more than one tag.", "fields": { "added": "2026-02-19" }, "tags": ["Example group A", "Example group B"], "url": "", "sample": true },
+    { "id": "sample-5", "title": "Fifth example item", "summary": "An item can link out to a page.", "fields": { "added": "2026-03-01" }, "tags": ["Example group B"], "url": "https://example.com", "sample": true }
+  ]
+}

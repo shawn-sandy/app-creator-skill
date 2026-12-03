@@ -1,0 +1,11 @@
+{
+  "appName": "My app",
+  "itemNoun": "item",
+  "itemNounPlural": "items",
+  "fields": [
+    { "key": "added", "label": "Added" }
+  ],
+  "searchKeys": ["title", "summary", "tags"],
+  "filterKey": "tags",
+  "emptyHint": "Save your first item, then run create app again."
+}
