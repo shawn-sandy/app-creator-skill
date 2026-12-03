@@ -148,7 +148,8 @@ def add(target, names):
             + "When the person asks to create, build or update their app, follow `references/create-app.md`.\n"
             + END + "\n"
         )
-        with skill_md.open("a", encoding="utf-8") as handle:
+        # newline="": write the recorded text byte for byte, so --remove can match it on Windows.
+        with skill_md.open("a", encoding="utf-8", newline="") as handle:
             handle.write(appended)
         record["skill_md_appended"] = appended
     with record_path.open("x", encoding="utf-8") as handle:
@@ -190,8 +191,8 @@ def remove(target):
         elif path.is_dir():
             print("kept %s: it holds files the scaffold did not add" % rel)
     appended = record.get("skill_md_appended")
-    if appended:
-        skill_md = target / "SKILL.md"
+    skill_md = target / "SKILL.md"
+    if appended and skill_md.is_file():
         text = skill_md.read_bytes().decode("utf-8")
         if appended in text:
             text = text.replace(appended, "", 1)
@@ -215,12 +216,17 @@ def main(argv=None):
         sys.exit("%s is not a folder" % target)
     if args.remove:
         remove(target)
-    else:
-        add(target, {
-            "appName": args.app_name,
-            "itemNoun": args.item_noun,
-            "itemNounPlural": args.item_noun_plural or args.item_noun + "s",
-        })
+        return
+    names = {
+        "appName": args.app_name,
+        "itemNoun": args.item_noun,
+        "itemNounPlural": args.item_noun_plural or args.item_noun + "s",
+    }
+    # These go into front matter and into text that check_app scans for unfilled tokens.
+    for value in names.values():
+        if re.search(r"[\r\n]|__[A-Z][A-Z0-9_]*__", value):
+            sys.exit("names cannot hold a line break or a __TOKEN__, nothing was changed: %r" % value)
+    add(target, names)
 
 
 if __name__ == "__main__":

@@ -89,6 +89,22 @@ class BuildAppTest(TempCase, unittest.TestCase):
         self.assertNotIn("Traceback", done.stderr)
         self.assertFalse((self.tmp / "o.html").exists())
 
+    def test_one_sample_item_does_not_mark_saved_items_as_sample(self):
+        mixed = {"items": [{"id": "1", "title": "mine"}, {"id": "2", "title": "example", "sample": True}]}
+        done, page = self.build(data=mixed)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertEqual(self.embedded(page, "app-config")["dataSource"], "saved")
+        _, page = self.build(data={"items": [{"id": "2", "title": "example", "sample": True}]})
+        self.assertEqual(self.embedded(page, "app-config")["dataSource"], "sample")
+
+    def test_failed_build_keeps_the_last_good_page(self):
+        out = self.tmp / "app.html"
+        out.write_text("last good page")
+        done, page = self.build(data={"items": [{"id": "1", "title": "\ud800"}]})
+        self.assertNotEqual(done.returncode, 0)
+        self.assertNotIn("Traceback", done.stderr)
+        self.assertEqual(page, "last good page")
+
     def test_standalone_wraps_a_full_document(self):
         _, bare = self.build()
         _, full = self.build(None, None, "--standalone")

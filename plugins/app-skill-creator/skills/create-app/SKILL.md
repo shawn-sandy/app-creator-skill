@@ -17,8 +17,7 @@ All paths below are inside `<skill-dir>`, which is the folder that holds this fi
 This plugin's parts are the same for everyone and ship with it. Use `assets/app/data.json` as the
 data file. There is nothing to gather from the person.
 
-If the person has nothing saved yet, write `{"items": []}` and carry on. The app then shows how to
-add the first part. Never build a person's app from `assets/app/sample-data.json`: those
+Do not edit `assets/app/data.json`, and never build from `assets/app/sample-data.json`: those
 items are made up and exist only so the developer can see the app.
 
 ## 2. Build the page
@@ -42,8 +41,8 @@ config or the data file, not the template.
 
 Say this every time, in a few plain sentences:
 
-- how many parts are in the app, and the date it was built
+- how many of the plugin's parts are in the app, and the date it was built
 - how to install it: open the artifact in the Claude desktop app and choose to install it as an app
-- that their parts are built into the page, so anyone who has the link can read
-  them, and the link should go only to people who should see them
-- that the app shows what was saved when it was built, and running this again rebuilds it
+- that the parts are built into the page, so anyone who has the link can read them
+- that the app shows the parts as they were when it was built, and running this again after a
+  plugin update rebuilds it

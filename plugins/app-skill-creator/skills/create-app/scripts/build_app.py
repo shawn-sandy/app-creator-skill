@@ -73,7 +73,10 @@ def build(config, data, template, app_js, today, standalone=False):
         if "fields" in item and not isinstance(item["fields"], dict):
             sys.exit("data item %d: fields must be an object" % (index + 1))
 
-    is_sample = bool(data.get("sample")) or any(item.get("sample") for item in data["items"])
+    # An item's own flag labels that item only; the page counts as sample when every item is one.
+    is_sample = bool(data.get("sample")) or (
+        bool(data["items"]) and all(item.get("sample") for item in data["items"])
+    )
     page_config = {key: config[key] for key in REQUIRED + OPTIONAL if key in config}
     page_config["appName"] = str(config["appName"]).strip()
     page_config["dataSource"] = "sample" if is_sample else "saved"
@@ -129,9 +132,11 @@ def main(argv=None):
         args.standalone,
     )
     try:
-        pathlib.Path(args.out).write_text(page, encoding="utf-8")
+        # Encode before opening the file: a failed build must not empty the last good page.
+        payload = page.encode("utf-8")
     except UnicodeEncodeError:
         sys.exit("config or data holds text that cannot be written as UTF-8")
+    pathlib.Path(args.out).write_bytes(payload)
     print("Wrote %s" % args.out)
     print("%d items | data: %s" % (len(data["items"]), "SAMPLE (made-up examples)" if is_sample else "saved"))
 

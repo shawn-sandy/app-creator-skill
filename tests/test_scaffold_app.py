@@ -1,5 +1,6 @@
 import json
 import os
+import shutil
 import unittest
 
 from tests.helpers import FIXTURES, TempCase, run, snapshot
@@ -149,11 +150,24 @@ class ScaffoldAppTest(TempCase, unittest.TestCase):
         self.assertNotEqual(run("scaffold_app.py", target, "--remove").returncode, 0)
         self.assertEqual(snapshot(target), before)
 
-    def test_app_name_that_looks_like_a_token_is_kept_as_typed(self):
+    def test_names_the_generated_files_cannot_hold_are_refused(self):
+        # A token-like name would fail check_app; a line break would break the front matter.
+        for name in ("__ITEM_NOUN__ box", "Recipe\nbox"):
+            target = self.tmp / ("t%d" % len(name))
+            shutil.copytree(str(FIXTURES / "plugin"), str(target))
+            before = snapshot(target)
+            done = run("scaffold_app.py", target, "--app-name", name)
+            self.assertNotEqual(done.returncode, 0, repr(name))
+            self.assertEqual(snapshot(target), before, repr(name))
         target = self.copy("plugin")
-        self.assertEqual(run("scaffold_app.py", target, "--app-name", "__ITEM_NOUN__ box", "--item-noun", "recipe").returncode, 0)
-        skill = (target / "skills" / "create-app" / "SKILL.md").read_text(encoding="utf-8")
-        self.assertIn('titled "__ITEM_NOUN__ box"', skill)
+        self.assertNotEqual(run("scaffold_app.py", target, "--item-noun-plural", "a\rb").returncode, 0)
+
+    def test_remove_finishes_when_skill_md_was_deleted(self):
+        target, _ = self.scaffold("single-skill")
+        (target / "SKILL.md").unlink()
+        done = run("scaffold_app.py", target, "--remove")
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertEqual(snapshot(target), {"references": None, "references/books.csv": snapshot(FIXTURES / "single-skill")["references/books.csv"]})
 
     def test_linked_record_is_not_written_through(self):
         target = self.copy("plugin")

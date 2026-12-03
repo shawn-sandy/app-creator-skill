@@ -166,7 +166,8 @@
     });
   });
   filterValues.sort();
-  if (filterValues.indexOf(state.filter) === -1) state.filter = "";
+  // With fewer than two values the chips are hidden, so a saved filter could not be cleared.
+  if (filterValues.length < 2 || filterValues.indexOf(state.filter) === -1) state.filter = "";
 
   function render() {
     var query = state.query.trim().toLowerCase();
