@@ -155,6 +155,40 @@ class ScaffoldAppTest(TempCase, unittest.TestCase):
         skill = (target / "skills" / "create-app" / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn('titled "__ITEM_NOUN__ box"', skill)
 
+    def test_linked_record_is_not_written_through(self):
+        target = self.copy("plugin")
+        elsewhere = self.tmp / "elsewhere.json"
+        os.symlink(str(elsewhere), str(target / RECORD))
+        done = run("scaffold_app.py", target)
+        self.assertNotEqual(done.returncode, 0)
+        self.assertFalse(elsewhere.exists(), "scaffold wrote the record outside the target")
+        self.assertFalse((target / "skills" / "create-app").exists())
+
+    def test_linked_skill_md_is_never_edited(self):
+        target = self.copy("single-skill")
+        outside = self.tmp / "outside.md"
+        outside.write_bytes((target / "SKILL.md").read_bytes())
+        original = outside.read_bytes()
+        (target / "SKILL.md").unlink()
+        os.symlink(str(outside), str(target / "SKILL.md"))
+        done = run("scaffold_app.py", target)
+        self.assertNotEqual(done.returncode, 0)
+        self.assertEqual(outside.read_bytes(), original)
+        self.assertFalse((target / RECORD).exists())
+        self.assertFalse((target / "assets").exists())
+
+    def test_remove_does_not_edit_a_skill_md_swapped_for_a_link(self):
+        target, _ = self.scaffold("single-skill")
+        outside = self.tmp / "outside.md"
+        outside.write_bytes((target / "SKILL.md").read_bytes())
+        original = outside.read_bytes()
+        (target / "SKILL.md").unlink()
+        os.symlink(str(outside), str(target / "SKILL.md"))
+        before = snapshot(target)
+        self.assertNotEqual(run("scaffold_app.py", target, "--remove").returncode, 0)
+        self.assertEqual(outside.read_bytes(), original)
+        self.assertEqual(snapshot(target), before)
+
     def test_neither_target_is_refused(self):
         empty = self.tmp / "empty"
         empty.mkdir()

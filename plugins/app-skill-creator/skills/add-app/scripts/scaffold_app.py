@@ -92,6 +92,11 @@ def add(target, names):
     if kind is None:
         sys.exit("%s is neither a plugin (.claude-plugin/plugin.json and skills/) nor a skill (SKILL.md)" % target)
     record_path = target / RECORD
+    skill_md = target / "SKILL.md"
+    # A link here would send the record, or the SKILL.md edit, to a file outside the target.
+    for path in (record_path, skill_md):
+        if path.is_symlink():
+            sys.exit("%s is a link, nothing was changed" % path.name)
     if record_path.exists():
         record = json.loads(record_path.read_text(encoding="utf-8"))
         print("%s already has the app feature (kit %s). Nothing was changed." % (target, record.get("kit_version")))
@@ -113,7 +118,6 @@ def add(target, names):
     })
     if linked:
         sys.exit("refusing to write through a linked folder, nothing was changed: " + ", ".join(linked))
-    skill_md = target / "SKILL.md"
     if kind == "single-skill" and START in skill_md.read_text(encoding="utf-8"):
         sys.exit("SKILL.md already has an app-skill-creator section, nothing was changed")
 
@@ -139,7 +143,8 @@ def add(target, names):
         with skill_md.open("a", encoding="utf-8") as handle:
             handle.write(appended)
         record["skill_md_appended"] = appended
-    record_path.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+    with record_path.open("x", encoding="utf-8") as handle:
+        handle.write(json.dumps(record, indent=2) + "\n")
 
     print("Added the app feature to %s (%s):" % (target, kind))
     for rel in sorted(files):
@@ -151,6 +156,9 @@ def add(target, names):
 
 def remove(target):
     record_path = target / RECORD
+    for path in (record_path, target / "SKILL.md"):
+        if path.is_symlink():
+            sys.exit("%s is a link, nothing was removed" % path.name)
     if not record_path.is_file():
         sys.exit("%s has no %s record, nothing to remove" % (target, RECORD))
     record = json.loads(record_path.read_text(encoding="utf-8"))
