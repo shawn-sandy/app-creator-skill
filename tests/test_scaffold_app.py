@@ -189,6 +189,17 @@ class ScaffoldAppTest(TempCase, unittest.TestCase):
         self.assertEqual(outside.read_bytes(), original)
         self.assertEqual(snapshot(target), before)
 
+    def test_punctuation_in_the_app_name_keeps_the_front_matter_valid(self):
+        target = self.copy("plugin")
+        name = 'Recipes: favorites # "best"'
+        self.assertEqual(run("scaffold_app.py", target, "--app-name", name).returncode, 0)
+        skill = (target / "skills" / "create-app" / "SKILL.md").read_text(encoding="utf-8")
+        front = skill.split("---\n")[1]
+        description = next(line for line in front.splitlines() if line.startswith("description: "))
+        # A double-quoted YAML scalar is also a JSON string, so json reads it back.
+        self.assertIn(name, json.loads(description[len("description: "):]))
+        self.assertEqual(run("check_app.py", target).returncode, 0)
+
     def test_neither_target_is_refused(self):
         empty = self.tmp / "empty"
         empty.mkdir()

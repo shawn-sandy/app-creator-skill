@@ -63,6 +63,14 @@ def plan(target, kind, names):
     }
     # One pass, so a name that happens to look like a token is kept as typed.
     instructions = re.sub("|".join(map(re.escape, tokens)), lambda match: tokens[match.group(0)], instructions)
+    # Names are typed by a person, so quote the description: a bare ": " or "#" would break the
+    # front matter and the command would not load. A JSON string is a valid YAML scalar.
+    instructions = re.sub(
+        r"(?m)\A(---\n(?:.*\n)*?description: )(.*)$",
+        lambda match: match.group(1) + json.dumps(match.group(2), ensure_ascii=False),
+        instructions,
+        count=1,
+    )
     where = "the folder that holds this file" if kind == "plugin" else "this skill's root folder, one level above this file"
     instructions = instructions.replace(
         "All paths below are inside `<skill-dir>`.",
