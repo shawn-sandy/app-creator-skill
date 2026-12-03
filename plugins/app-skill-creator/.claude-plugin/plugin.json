@@ -1,0 +1,20 @@
+{
+  "name": "app-skill-creator",
+  "displayName": "App Skill Creator",
+  "version": "0.1.0",
+  "description": "Adds an app feature to an existing skill or plugin, so anyone who installs it can build and install their own app. In development: no skills ship yet.",
+  "author": {
+    "name": "Shawn Sandy",
+    "url": "https://github.com/shawn-sandy"
+  },
+  "homepage": "https://github.com/shawn-sandy/app-creator-skill",
+  "repository": "https://github.com/shawn-sandy/app-creator-skill",
+  "license": "MIT",
+  "keywords": [
+    "artifacts",
+    "apps",
+    "skills",
+    "plugins",
+    "scaffolding"
+  ]
+}

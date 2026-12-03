@@ -1,0 +1,23 @@
+{
+  "name": "app-creator-skill",
+  "description": "Claude plugins by Shawn Sandy that add an installable app to a skill.",
+  "owner": {
+    "name": "Shawn Sandy",
+    "url": "https://github.com/shawn-sandy"
+  },
+  "plugins": [
+    {
+      "name": "app-skill-creator",
+      "source": "./plugins/app-skill-creator",
+      "description": "Adds an app feature to an existing skill or plugin, so anyone who installs it can build and install their own app. In development: no skills ship yet.",
+      "category": "productivity",
+      "tags": [
+        "artifacts",
+        "apps",
+        "skills",
+        "plugins",
+        "scaffolding"
+      ]
+    }
+  ]
+}
