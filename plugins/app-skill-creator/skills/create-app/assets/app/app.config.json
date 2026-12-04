@@ -1,0 +1,11 @@
+{
+  "appName": "App Skill Creator",
+  "itemNoun": "part",
+  "itemNounPlural": "parts",
+  "fields": [
+    { "key": "source", "label": "From" }
+  ],
+  "searchKeys": ["title", "summary", "tags"],
+  "filterKey": "tags",
+  "emptyHint": "This app's parts ship with the plugin. Update the plugin, then run create app again."
+}

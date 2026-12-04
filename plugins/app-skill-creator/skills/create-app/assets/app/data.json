@@ -1,0 +1,21 @@
+{
+  "items": [
+    { "id": "step-1", "title": "1. Read the target", "summary": "A read-only script inspects the target folder and reports whether it is a plugin or a single skill, which skills it holds, and the field names in its data files.", "fields": { "source": "add-app, step 1" }, "tags": ["Workflow step"] },
+    { "id": "step-2", "title": "2. Propose a shell, then wait", "summary": "The creator says in a few lines what the app would list, show and filter. Nothing is written until the developer accepts, adjusts or picks the empty structure.", "fields": { "source": "add-app, step 2" }, "tags": ["Workflow step"] },
+    { "id": "step-3", "title": "3. Scaffold", "summary": "The kit is copied into the target. The script only adds files, refuses to overwrite one, and records every path it added.", "fields": { "source": "add-app, step 3" }, "tags": ["Workflow step"] },
+    { "id": "step-4", "title": "4. Fill in the shell", "summary": "The config, the made-up sample items and the data shape are set to match the accepted proposal. Where a person's items come from stays the developer's decision.", "fields": { "source": "add-app, step 4" }, "tags": ["Workflow step"] },
+    { "id": "step-5", "title": "5. Check, build, publish", "summary": "A check confirms every file is there and the app builds. A preview with sample items is built and published as an artifact.", "fields": { "source": "add-app, step 5" }, "tags": ["Workflow step"] },
+    { "id": "step-6", "title": "6. Tell the developer", "summary": "What was added, that the preview holds samples only, how to install it, what is left for them to do, and how to undo it all.", "fields": { "source": "add-app, step 6" }, "tags": ["Workflow step"] },
+    { "id": "layout-title", "title": "Title", "summary": "The app's name, taken from the config.", "fields": { "source": "references/layout.md" }, "tags": ["Layout part"] },
+    { "id": "layout-banner", "title": "Sample banner", "summary": "Shown only when the page was built from sample data.", "fields": { "source": "references/layout.md" }, "tags": ["Layout part"] },
+    { "id": "layout-search", "title": "Search field", "summary": "Narrows the list as the person types, looking through the configured search keys.", "fields": { "source": "references/layout.md" }, "tags": ["Layout part"] },
+    { "id": "layout-chips", "title": "Filter chips", "summary": "One chip per value of the filter key, plus All. Hidden when there are fewer than two values.", "fields": { "source": "references/layout.md" }, "tags": ["Layout part"] },
+    { "id": "layout-count", "title": "Count", "summary": "How many items are showing, announced to screen readers.", "fields": { "source": "references/layout.md" }, "tags": ["Layout part"] },
+    { "id": "layout-cards", "title": "Item cards", "summary": "Title, summary, the configured fields, a link, tags, and a Sample label on sample items.", "fields": { "source": "references/layout.md" }, "tags": ["Layout part"] },
+    { "id": "layout-no-match", "title": "No-match state", "summary": "Shown when search and filter leave nothing.", "fields": { "source": "references/layout.md" }, "tags": ["Layout part"] },
+    { "id": "layout-no-items", "title": "No-items-yet state", "summary": "Shown instead of the list when there are zero items, with one line on how to add the first.", "fields": { "source": "references/layout.md" }, "tags": ["Layout part"] },
+    { "id": "layout-footer", "title": "Footer", "summary": "The build date, and the sentence that the items are built into the page.", "fields": { "source": "references/layout.md" }, "tags": ["Layout part"] },
+    { "id": "start-light-shell", "title": "Suggested light shell", "summary": "The default. The creator reads the folder and proposes what the app lists, shows and filters; the developer accepts or adjusts it.", "fields": { "source": "references/light-shell.md" }, "tags": ["Way to start"] },
+    { "id": "start-empty", "title": "Empty structure", "summary": "The fallback. The kit is added with its starter config and samples, and the developer fills it in.", "fields": { "source": "references/light-shell.md" }, "tags": ["Way to start"] }
+  ]
+}
