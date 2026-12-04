@@ -16,7 +16,8 @@ Run `/app-skill-creator:add-app` in the folder of a skill or plugin, or name the
 2. It waits. You accept the proposal, adjust it, or ask for the empty structure and fill it in
    yourself. Nothing is written before you answer.
 3. It adds the app files, checks them, builds a preview from made-up sample items, and publishes
-   the preview.
+   the preview. The preview file is written outside your folder, or given to you as a file when no
+   artifact tool is available.
 
 ## What add-app reads
 
@@ -68,8 +69,10 @@ python3 <plugin folder>/skills/add-app/scripts/scaffold_app.py <target> --remove
 ```
 
 This deletes exactly the files the record lists, including any edits you made to them, removes
-the appended section, and deletes the record. Files you added afterwards are left alone. Copy
-out a config or sample file you want to keep before you run it.
+the appended section, and deletes the record. It also deletes any `__pycache__` folder inside a
+folder it created. A folder it created is removed only when it is then empty; one that holds files
+you added afterwards is kept, with those files, and the command says so. Copy out a config or
+sample file you want to keep before you run it.
 
 ## Limits
 
