@@ -34,6 +34,7 @@ The scripts need `python3` (3.9 or later) and nothing else.
 - `.claude-plugin/marketplace.json` names the marketplace and lists its plugins.
 - `plugins/app-skill-creator/` holds the plugin: its manifest and its two skills.
 - `tests/` holds the tests and two made-up fixtures, a plugin and a single skill.
+- `SECURITY.md` says how to report a security problem.
 - `docs/findings.md` records what was observed about commands, Python and installed apps.
 - `docs/plans/` and `docs/prototypes/` hold the implementation plan and its prototype.
 
