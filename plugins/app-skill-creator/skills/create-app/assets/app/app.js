@@ -20,6 +20,12 @@
  */
 
 /**
+ * @typedef {Object} Guide
+ * @property {string} [title]
+ * @property {string[]} steps
+ */
+
+/**
  * @typedef {Object} Config
  * @property {string} appName
  * @property {string} itemNoun
@@ -28,6 +34,7 @@
  * @property {string[]} [searchKeys]
  * @property {string} [filterKey]
  * @property {string} [emptyHint]
+ * @property {Guide} [guide]
  * @property {string} dataSource
  * @property {string} generatedOn
  */
@@ -187,6 +194,16 @@
   }
 
   byId("sample-banner").hidden = config.dataSource !== "sample";
+
+  // Optional how-to steps from the config. Shown whether or not there are items.
+  if (config.guide && Array.isArray(config.guide.steps) && config.guide.steps.length) {
+    if (config.guide.title) byId("guide-title").textContent = config.guide.title;
+    var steps = byId("guide-steps");
+    config.guide.steps.forEach(function (step) {
+      steps.appendChild(el("li", "", String(step)));
+    });
+    byId("guide").hidden = false;
+  }
 
   if (items.length === 0) {
     // No saved items: say how to add the first one. Sample items never stand in.

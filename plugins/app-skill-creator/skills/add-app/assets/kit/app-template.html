@@ -70,6 +70,10 @@
   .pill { font-size: 0.78rem; font-weight: 500; padding: 0.15rem 0.55rem; border-radius: 999px; border: 1px solid currentColor; color: var(--accent); }
   .pill-sample { background: var(--note-bg); color: var(--note-ink); border-color: transparent; }
 
+  .guide { background: var(--surface); border: 1px solid var(--line); border-radius: 0.5rem; padding: 1rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  .guide ol { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.35rem; }
+  .guide li { overflow-wrap: anywhere; }
+
   .empty { color: var(--muted); border: 1px dashed var(--field); border-radius: 0.5rem; padding: 1rem; }
   .foot { color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--line); padding-top: 1rem; }
 
@@ -81,6 +85,10 @@
     <h1>__APP_NAME__</h1>
   </header>
   <p class="banner" id="sample-banner" hidden>Sample data. These items are made-up examples.</p>
+  <section class="guide" id="guide" aria-labelledby="guide-title" hidden>
+    <h2 id="guide-title">How to use this app</h2>
+    <ol id="guide-steps"></ol>
+  </section>
   <main class="wrap">
     <div id="browse" class="wrap">
       <div class="search">

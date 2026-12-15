@@ -38,6 +38,7 @@ A JSON object. `items` is required and may be an empty list.
 | `searchKeys` | list of strings | no | What search looks through. Item keys or `fields` keys. Defaults to title, summary and tags. |
 | `filterKey` | string | no | What the filter chips are made from. An item key or a `fields` key. Defaults to `tags`. |
 | `emptyHint` | string | no | One line on how to add the first item, shown when there are no items. |
+| `guide` | object | no | How-to steps shown in a panel at the top of the app: `steps` (a non-empty list of strings) and an optional `title`. |
 
 The build adds two keys of its own to the page, and neither belongs in the config file:
 `dataSource` (`sample` or `saved`) and `generatedOn` (the build date).

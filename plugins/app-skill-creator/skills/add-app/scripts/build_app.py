@@ -20,7 +20,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 # In a scaffolded skill the template sits in assets/app; in the creator it sits in assets/kit.
 TEMPLATE_DIRS = (HERE.parent / "assets" / "app", HERE.parent / "assets" / "kit")
 REQUIRED = ("appName", "itemNoun")
-OPTIONAL = ("itemNounPlural", "fields", "searchKeys", "filterKey", "emptyHint")
+OPTIONAL = ("itemNounPlural", "fields", "searchKeys", "filterKey", "emptyHint", "guide")
 PLACEHOLDER = re.compile(r"__[A-Z][A-Z0-9_]*__")
 
 
@@ -61,6 +61,12 @@ def build(config, data, template, app_js, today, standalone=False):
         sys.exit("config fields must be a list of {key, label} objects")
     if "searchKeys" in config and not is_list_of(config["searchKeys"], str):
         sys.exit("config searchKeys must be a list of strings")
+    if "guide" in config:
+        guide = config["guide"]
+        if not (isinstance(guide, dict) and is_list_of(guide.get("steps"), str) and guide["steps"]):
+            sys.exit("config guide must be an object with steps (a non-empty list of strings)")
+        if "title" in guide and not isinstance(guide["title"], str):
+            sys.exit("config guide title must be a string")
     for key in ("filterKey", "itemNoun", "itemNounPlural", "emptyHint"):
         if key in config and not isinstance(config[key], str):
             sys.exit("config %s must be a string" % key)

@@ -19,6 +19,15 @@ Run `/app-skill-creator:add-app` in the folder of a skill or plugin, or name the
    the preview. The preview file is written outside your folder, or given to you as a file when no
    artifact tool is available.
 
+## Starting with a shell
+
+Run `/app-skill-creator:app-shell` to get a standalone app without touching any skill or plugin.
+It writes a config and five made-up sample items into a new folder named after the app, builds
+them with the kit, and publishes the page. The app shows a "How to use this app" panel (the
+config's optional `guide`) that tells the person what the samples are, how to search and filter,
+how to bring in their own items, and how to install it. Rebuild with real items later, or run
+add-app to give a skill the same app feature.
+
 ## What add-app reads
 
 `scripts/inspect_folder.py` prints a summary of the folder: whether it is a plugin or a single
