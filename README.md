@@ -13,6 +13,7 @@ command and get their own installable app, built from their own items.
 | Command | What it does |
 | --- | --- |
 | `/app-skill-creator:add-app` | Reads a skill or plugin, proposes what its app would show, waits for your answer, then adds the app files and a create-app command to it. |
+| `/app-skill-creator:app-shell` | Builds a standalone starter app with made-up sample items and a how-to panel inside the app, then publishes it for you to install and build from. |
 | `/app-skill-creator:create-app` | Builds the plugin's own app, a searchable guide to its workflow steps, layout parts and ways to start. The plugin made this by running add-app on itself. |
 
 See [plugins/app-skill-creator/README.md](plugins/app-skill-creator/README.md) for what add-app
@@ -32,7 +33,7 @@ The scripts need `python3` (3.9 or later) and nothing else.
 ## Layout
 
 - `.claude-plugin/marketplace.json` names the marketplace and lists its plugins.
-- `plugins/app-skill-creator/` holds the plugin: its manifest and its two skills.
+- `plugins/app-skill-creator/` holds the plugin: its manifest and its three skills.
 - `tests/` holds the tests and two made-up fixtures, a plugin and a single skill.
 - `SECURITY.md` says how to report a security problem.
 - `docs/findings.md` records what was observed about commands, Python and installed apps.

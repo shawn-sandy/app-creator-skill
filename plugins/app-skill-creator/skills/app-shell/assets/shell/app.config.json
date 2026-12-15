@@ -1,0 +1,22 @@
+{
+  "appName": "My app",
+  "itemNoun": "item",
+  "itemNounPlural": "items",
+  "fields": [
+    { "key": "status", "label": "Status" },
+    { "key": "added", "label": "Added" }
+  ],
+  "searchKeys": ["title", "summary", "tags"],
+  "filterKey": "tags",
+  "emptyHint": "Add your first item to the data file, then ask Claude to rebuild the app.",
+  "guide": {
+    "title": "How to use this app",
+    "steps": [
+      "This is a starter app. The items below are made-up samples, so you can see how it works.",
+      "Type in the search box to find an item by its title, summary or tags.",
+      "Tap a tag button to show only the items in that group. Tap All to clear it.",
+      "To use your own items, ask Claude to rebuild this app with your data. The samples go away when it does.",
+      "To keep it on your computer, open this artifact in Claude for Mac or Windows and choose Install as app from its menu."
+    ]
+  }
+}
