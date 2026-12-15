@@ -82,6 +82,6 @@ Offer one next step in a line: rebuild it with their own items, or run
 
 ## Rebuilding with real items
 
-When asked, write a data file in the same shape with `"sample": false` (or no `sample` key), keep
-the config, drop the guide step about samples, build again, and publish to the same artifact so
-their link and installed app stay the same. `<kit-dir>/app-data-shape.md` describes the shape.
+When asked, write a data file in the same shape. Set `"sample": false` or remove the `sample` key
+at the file level and on every replacement item. Keep the config, drop the guide step about samples,
+build again, and publish to the same artifact so their link and installed app stay the same. `<kit-dir>/app-data-shape.md` describes the shape.
