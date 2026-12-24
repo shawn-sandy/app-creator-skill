@@ -127,3 +127,26 @@ class BuildAppTest(TempCase, unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class GuideTest(TempCase, unittest.TestCase):
+    def build(self, guide):
+        config_path, data_path, out = self.tmp / "c.json", self.tmp / "d.json", self.tmp / "app.html"
+        config_path.write_text(json.dumps({"appName": "Recipe box", "itemNoun": "recipe", "guide": guide}))
+        data_path.write_text(json.dumps({"items": []}))
+        done = run("build_app.py", "--config", config_path, "--data", data_path, "--out", out)
+        return done, (out.read_text(encoding="utf-8") if out.exists() else None)
+
+    def test_guide_is_embedded(self):
+        done, page = self.build({"title": "Start here", "steps": ["Search", "Filter"]})
+        self.assertEqual(done.returncode, 0, done.stderr)
+        config = json.loads(re.search(r'id="app-config">(.*?)</script>', page, re.S).group(1))
+        self.assertEqual(config["guide"], {"title": "Start here", "steps": ["Search", "Filter"]})
+        self.assertIn('id="guide"', page)
+
+    def test_guide_without_steps_fails(self):
+        for guide in ({"title": "Start here"}, {"steps": []}, {"steps": [1]}, ["Search"], {"steps": ["a"], "title": 2}):
+            done, page = self.build(guide)
+            self.assertNotEqual(done.returncode, 0, guide)
+            self.assertIn("guide", done.stderr)
+            self.assertIsNone(page)

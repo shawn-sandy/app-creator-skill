@@ -11,6 +11,7 @@ Every app the kit builds has the same parts, top to bottom, in one phone-first c
 | Count | How many items are showing, announced to screen readers. |
 | Item cards | Title, summary, the configured `fields`, a link, tags, and a Sample label on sample items. |
 | No-match state | Shown when search and filter leave nothing. |
+| How-to panel | Optional numbered steps from the config's `guide`, shown above the list. |
 | No-items-yet state | Shown instead of the list when the data holds zero items, with `emptyHint`. |
 | Footer | The build date, and the sentence that the items are built into the page. |
 
